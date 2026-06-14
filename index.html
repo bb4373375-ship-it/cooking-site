@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Μαγειρικές Δημιουργίες</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF6F0;
+    --warm-white: #FFFDF9;
+    --clay: #C4673A;
+    --clay-dark: #9E4F27;
+    --forest: #2D4A3E;
+    --forest-light: #3D6456;
+    --sage: #8BAF9A;
+    --sage-light: #C4DDD3;
+    --charcoal: #1C1C1C;
+    --text-body: #3A3530;
+    --text-muted: #8A7D73;
+    --border: #E8E0D8;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--text-body);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--forest);
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 2rem 1.5rem;
+    text-align: center;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 30%, rgba(196,103,58,0.18) 0%, transparent 55%),
+      radial-gradient(ellipse at 80% 70%, rgba(139,175,154,0.12) 0%, transparent 55%);
+    animation: bgPulse 7s ease-in-out infinite alternate;
+  }
+  @keyframes bgPulse { from { opacity:.7 } to { opacity:1 } }
+
+  .hero-badge {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--clay);
+    background: rgba(196,103,58,0.15);
+    border: 1px solid rgba(196,103,58,0.3);
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 1.75rem;
+    position: relative;
+    opacity: 0;
+    animation: fadeUp .7s .2s forwards;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 10vw, 5.5rem);
+    font-weight: 700;
+    color: #FFFDF9;
+    line-height: 1.08;
+    margin-bottom: 1.25rem;
+    position: relative;
+    opacity: 0;
+    animation: fadeUp .7s .4s forwards;
+  }
+  .hero-title em { font-style: italic; color: #E08455; }
+  .hero-sub {
+    font-size: clamp(0.9rem, 3vw, 1.05rem);
+    font-weight: 300;
+    color: var(--sage-light);
+    max-width: 480px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    position: relative;
+    opacity: 0;
+    animation: fadeUp .7s .6s forwards;
+  }
+  .hero-cta {
+    display: flex; gap: .75rem; flex-wrap: wrap; justify-content: center;
+    position: relative;
+    opacity: 0;
+    animation: fadeUp .7s .8s forwards;
+  }
+  .btn-primary {
+    background: var(--clay); color: white; border: none;
+    padding: .85rem 1.75rem; border-radius: 100px;
+    font-size: .9rem; font-weight: 600; cursor: pointer;
+    text-decoration: none;
+    transition: background .2s, transform .2s, box-shadow .2s;
+    box-shadow: 0 4px 18px rgba(196,103,58,.35);
+  }
+  .btn-primary:hover { background: var(--clay-dark); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--sage-light);
+    border: 1px solid rgba(139,175,154,.4);
+    padding: .85rem 1.75rem; border-radius: 100px;
+    font-size: .9rem; font-weight: 500; cursor: pointer;
+    text-decoration: none;
+    transition: all .2s;
+  }
+  .btn-outline:hover { border-color: var(--sage); color: white; background: rgba(139,175,154,.1); transform: translateY(-2px); }
+
+  .scroll-hint {
+    position: absolute; bottom: 1.75rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: .4rem;
+    color: rgba(139,175,154,.5); font-size: .65rem; letter-spacing: .15em; text-transform: uppercase;
+    opacity: 0; animation: fadeIn 1s 1.4s forwards;
+  }
+  .scroll-line { width:1px; height:36px; background: linear-gradient(to bottom, var(--sage), transparent); animation: scLine 2s ease-in-out infinite; }
+  @keyframes scLine { 0%{opacity:1;transform:scaleY(1);transform-origin:top} 100%{opacity:0;transform:scaleY(0);transform-origin:top} }
+
+  /* SECTION HEADER */
+  .section-header { text-align: center; padding: 4rem 1.5rem 2.5rem; }
+  .section-eyebrow { font-size: .65rem; font-weight: 700; letter-spacing: .25em; text-transform: uppercase; color: var(--clay); margin-bottom: .75rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 5vw, 3rem); font-weight: 700; color: var(--charcoal); margin-bottom: 1rem; }
+  .section-line { width: 52px; height: 3px; background: var(--clay); margin: 0 auto; border-radius: 2px; }
+
+  /* RECIPE GRID */
+  .recipes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: 1.25rem;
+    padding: 1.5rem 1.25rem 4rem;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  /* RECIPE CARD — text only, big title */
+  .recipe-card {
+    background: var(--warm-white);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 3px 18px rgba(60,40,20,.1);
+    cursor: pointer;
+    transition: transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .3s;
+    opacity: 0;
+    transform: translateY(24px);
+    animation: cardReveal .55s forwards;
+    display: flex;
+    flex-direction: column;
+  }
+  .recipe-card:hover { transform: translateY(-6px) scale(1.01); box-shadow: 0 14px 40px rgba(60,40,20,.16); }
+
+  /* stagger delays */
+  .recipe-card:nth-child(1){animation-delay:.04s}
+  .recipe-card:nth-child(2){animation-delay:.08s}
+  .recipe-card:nth-child(3){animation-delay:.12s}
+  .recipe-card:nth-child(4){animation-delay:.16s}
+  .recipe-card:nth-child(5){animation-delay:.2s}
+  .recipe-card:nth-child(6){animation-delay:.24s}
+  .recipe-card:nth-child(7){animation-delay:.28s}
+  .recipe-card:nth-child(8){animation-delay:.32s}
+  .recipe-card:nth-child(9){animation-delay:.36s}
+  .recipe-card:nth-child(10){animation-delay:.4s}
+  .recipe-card:nth-child(11){animation-delay:.44s}
+  .recipe-card:nth-child(12){animation-delay:.48s}
+  .recipe-card:nth-child(13){animation-delay:.52s}
+
+  /* Big title banner replaces image */
+  .card-banner {
+    background: var(--forest);
+    padding: 2rem 1.5rem 1.75rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .card-banner::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 80% 20%, rgba(196,103,58,.25) 0%, transparent 60%);
+  }
+  .card-badge {
+    font-size: .6rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--clay); background: rgba(196,103,58,.15);
+    border: 1px solid rgba(196,103,58,.3);
+    padding: .25rem .7rem; border-radius: 100px;
+    display: inline-block; margin-bottom: .75rem; position: relative;
+  }
+  .card-big-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.45rem, 4vw, 1.75rem);
+    font-weight: 700;
+    color: #FFFDF9;
+    line-height: 1.2;
+    position: relative;
+  }
+  .card-num {
+    position: absolute; bottom: 1rem; right: 1.25rem;
+    font-size: .65rem; font-weight: 700; letter-spacing: .15em;
+    color: rgba(255,255,255,.2);
+  }
+
+  .card-body {
+    padding: 1.25rem 1.5rem 1.5rem;
+    flex: 1;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .card-meta { display: flex; gap: .75rem; margin-bottom: 1rem; flex-wrap: wrap; }
+  .meta-tag { font-size: .72rem; color: var(--text-muted); font-weight: 500; display: flex; align-items: center; gap: .25rem; }
+  .card-preview { font-size: .82rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1.1rem; }
+  .card-btn {
+    align-self: flex-start;
+    background: transparent; border: 1.5px solid var(--clay);
+    color: var(--clay); padding: .5rem 1.1rem;
+    border-radius: 100px; font-size: .78rem; font-weight: 600;
+    cursor: pointer; transition: all .2s; letter-spacing: .04em;
+  }
+  .card-btn:hover { background: var(--clay); color: white; }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(20,20,20,.72);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    display: flex; align-items: center; justify-content: center;
+    padding: 1rem;
+    opacity: 0; pointer-events: none;
+    transition: opacity .25s;
+  }
+  .modal-overlay.active { opacity: 1; pointer-events: all; }
+  .modal {
+    background: var(--warm-white);
+    border-radius: 22px;
+    max-width: 640px; width: 100%;
+    max-height: 92svh;
+    overflow-y: auto;
+    transform: scale(.93) translateY(16px);
+    transition: transform .35s cubic-bezier(.34,1.56,.64,1);
+    scrollbar-width: thin; scrollbar-color: var(--border) transparent;
+  }
+  .modal-overlay.active .modal { transform: scale(1) translateY(0); }
+
+  .modal-banner {
+    background: var(--forest);
+    padding: 2.5rem 1.75rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .modal-banner::before {
+    content:''; position:absolute; inset:0;
+    background: radial-gradient(ellipse at 90% 10%, rgba(196,103,58,.3) 0%, transparent 60%);
+  }
+  .modal-badge { font-size:.6rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--clay); background:rgba(196,103,58,.15); border:1px solid rgba(196,103,58,.3); padding:.25rem .7rem; border-radius:100px; display:inline-block; margin-bottom:.75rem; position:relative; }
+  .modal-title { font-family:'Playfair Display',serif; font-size:clamp(1.6rem,5vw,2.2rem); font-weight:700; color:#FFFDF9; line-height:1.15; position:relative; }
+  .modal-close {
+    position:absolute; top:1rem; right:1rem;
+    background:rgba(255,255,255,.12); border:none; border-radius:50%;
+    width:38px; height:38px; font-size:1rem; color:white;
+    cursor:pointer; display:flex; align-items:center; justify-content:center;
+    transition:background .2s;
+  }
+  .modal-close:hover { background:rgba(255,255,255,.22); }
+
+  .modal-body { padding: 1.75rem 1.5rem; }
+  .modal-section-label { font-size:.62rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--clay); display:block; margin-bottom:.7rem; }
+  .modal-ingredients { background:var(--cream); border-radius:14px; padding:1.1rem 1.25rem; margin-bottom:1.5rem; }
+  .ingredient-list { list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:.45rem; }
+  .ingredient-list li { font-size:.84rem; color:var(--text-body); padding-left:.9rem; position:relative; line-height:1.45; }
+  .ingredient-list li::before { content:'·'; position:absolute; left:0; color:var(--clay); font-weight:700; }
+  .step-item { display:flex; gap:.85rem; margin-bottom:1rem; align-items:flex-start; }
+  .step-num { min-width:26px; height:26px; background:var(--clay); color:white; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:.7rem; font-weight:700; flex-shrink:0; margin-top:.15rem; }
+  .step-text { font-size:.88rem; line-height:1.65; color:var(--text-body); }
+
+  @media (max-width:480px) {
+    .ingredient-list { grid-template-columns:1fr; }
+    .modal-body { padding: 1.25rem 1.1rem; }
+  }
+
+  /* SUGGEST SECTION */
+  .suggest-section { background:var(--forest); padding:4.5rem 1.5rem; text-align:center; }
+  .suggest-inner { max-width:520px; margin:0 auto; }
+  .suggest-eyebrow { font-size:.62rem; font-weight:700; letter-spacing:.28em; text-transform:uppercase; color:var(--clay); display:block; margin-bottom:.85rem; }
+  .suggest-title { font-family:'Playfair Display',serif; font-size:clamp(1.8rem,6vw,2.6rem); font-weight:700; color:#FFFDF9; margin-bottom:.9rem; line-height:1.15; }
+  .suggest-sub { color:var(--sage-light); font-size:.9rem; line-height:1.7; margin-bottom:2rem; font-weight:300; }
+  .suggest-form { display:flex; flex-direction:column; gap:.9rem; text-align:left; }
+  .form-group { display:flex; flex-direction:column; gap:.35rem; }
+  .form-label { font-size:.62rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--sage); }
+  .form-input, .form-textarea {
+    background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12);
+    border-radius:11px; padding:.8rem .95rem; color:#FFFDF9;
+    font-size:.88rem; font-family:'Inter',sans-serif; outline:none;
+    transition:border-color .2s, background .2s;
+    -webkit-appearance: none;
+  }
+  .form-input::placeholder,.form-textarea::placeholder { color:rgba(255,255,255,.3); }
+  .form-input:focus,.form-textarea:focus { border-color:rgba(196,103,58,.6); background:rgba(255,255,255,.1); }
+  .form-textarea { min-height:120px; resize:vertical; }
+  .form-submit {
+    background:var(--clay); color:white; border:none;
+    padding:.9rem 2rem; border-radius:100px; font-size:.92rem; font-weight:600;
+    cursor:pointer; transition:all .2s; width:100%;
+    box-shadow:0 4px 18px rgba(196,103,58,.35);
+  }
+  .form-submit:hover { background:var(--clay-dark); transform:translateY(-2px); }
+  .form-submit:disabled { opacity:.6; cursor:not-allowed; transform:none; }
+  .form-success { display:none; text-align:center; padding:2rem 1rem; }
+  .form-success.show { display:block; }
+  .success-icon { font-size:2.5rem; margin-bottom:.75rem; }
+
+  /* FOOTER */
+  footer { background:#0E1C17; padding:1.5rem; text-align:center; color:rgba(255,255,255,.25); font-size:.75rem; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeIn { to{opacity:1} }
+  @keyframes cardReveal { to{opacity:1;transform:translateY(0)} }
+
+  @media (prefers-reduced-motion:reduce) {
+    *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-badge" data-i18n="badge">✦ Αγαπημένες Γεύσεις</div>
+  <h1 class="hero-title"><span data-i18n="hero1">Μαγειρικές</span><br><em data-i18n="hero2">Δημιουργίες</em></h1>
+  <p class="hero-sub" data-i18n="heroSub">Απλές, γρήγορες συνταγές για κάθε στιγμή — από πρωινό μέχρι σνακ και γλυκά.</p>
+  <div class="hero-cta">
+    <a href="#recipes" class="btn-primary" data-i18n="ctaRecipes">Δες τις Συνταγές →</a>
+    <a href="#suggest" class="btn-outline" data-i18n="ctaSuggest">Πρότεινε Συνταγή</a>
+  </div>
+  <div class="scroll-hint"><span data-i18n="scroll">Scroll</span><div class="scroll-line"></div></div>
+</section>
+
+<!-- RECIPES -->
+<div id="recipes">
+  <div class="section-header">
+    <div class="section-eyebrow" data-i18n="collection">✦ Συλλογή</div>
+    <h2 class="section-title" data-i18n="allRecipes">Όλες οι Συνταγές</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="recipes-grid" id="recipesGrid"></div>
+</div>
+
+<!-- SUGGEST -->
+<section class="suggest-section" id="suggest">
+  <div class="suggest-inner">
+    <span class="suggest-eyebrow" data-i18n="collab">✦ Συνεργασία</span>
+    <h2 class="suggest-title" data-i18n="suggestTitle">Πρότεινε τη<br>δική σου Συνταγή</h2>
+    <p class="suggest-sub" data-i18n="suggestSub">Έχεις μια αγαπημένη συνταγή; Στείλε μας την ιδέα σου και ίσως σύντομα να την δεις εδώ!</p>
+    <form class="suggest-form" id="suggestForm">
+      <div class="form-group">
+        <label class="form-label" for="nameInput" data-i18n="labelName">Το όνομά σου</label>
+        <input class="form-input" type="text" id="nameInput" name="name" required data-i18n-ph="phName">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="emailInput" data-i18n="labelEmail">Email επικοινωνίας</label>
+        <input class="form-input" type="email" id="emailInput" name="email" required placeholder="yourname@email.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="recipeNameInput" data-i18n="labelRecipeName">Τίτλος Συνταγής</label>
+        <input class="form-input" type="text" id="recipeNameInput" name="recipe_title" required data-i18n-ph="phRecipeName">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="recipeIdea" data-i18n="labelIdea">Περιγραφή & Ιδέα</label>
+        <textarea class="form-textarea" id="recipeIdea" name="message" required data-i18n-ph="phIdea"></textarea>
+      </div>
+      <button type="submit" class="form-submit" id="submitBtn">
+        <span id="submitText" data-i18n="submitBtn">Αποστολή Ιδέας ✦</span>
+      </button>
+    </form>
+    <div class="form-success" id="formSuccess">
+      <div class="success-icon">🎉</div>
+      <h3 style="color:#FFFDF9;font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:.5rem;" data-i18n="successTitle">Ευχαριστούμε!</h3>
+      <p style="color:var(--sage-light);" data-i18n="successMsg">Η ιδέα σου έφτασε. Θα την εξετάσουμε και ίσως σύντομα να την δεις εδώ!</p>
+    </div>
+  </div>
+</section>
+
+<footer><p data-i18n="footer">© 2025 Μαγειρικές Δημιουργίες · Φτιαγμένο με ❤️</p></footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modal">
+    <div class="modal-banner">
+      <div class="modal-badge" id="modalBadge"></div>
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <span class="modal-section-label" data-i18n="ingredients">Υλικά</span>
+      <div class="modal-ingredients"><ul class="ingredient-list" id="modalIngredients"></ul></div>
+      <span class="modal-section-label" data-i18n="steps">Εκτέλεση</span>
+      <div id="modalSteps"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── TRANSLATIONS ──────────────────────────────────────────────
+const STRINGS = {
+  el: {
+    badge:"✦ Αγαπημένες Γεύσεις", hero1:"Μαγειρικές", hero2:"Δημιουργίες",
+    heroSub:"Απλές, γρήγορες συνταγές για κάθε στιγμή — από πρωινό μέχρι σνακ και γλυκά.",
+    ctaRecipes:"Δες τις Συνταγές →", ctaSuggest:"Πρότεινε Συνταγή",
+    scroll:"Scroll", collection:"✦ Συλλογή", allRecipes:"Όλες οι Συνταγές",
+    collab:"✦ Συνεργασία", suggestTitle:"Πρότεινε τη<br>δική σου Συνταγή",
+    suggestSub:"Έχεις μια αγαπημένη συνταγή; Στείλε μας την ιδέα σου και ίσως σύντομα να την δεις εδώ!",
+    labelName:"Το όνομά σου", labelEmail:"Email επικοινωνίας",
+    labelRecipeName:"Τίτλος Συνταγής", labelIdea:"Περιγραφή & Ιδέα",
+    submitBtn:"Αποστολή Ιδέας ✦", submitSending:"Αποστολή…", submitError:"Σφάλμα. Δοκίμασε ξανά.",
+    successTitle:"Ευχαριστούμε!", successMsg:"Η ιδέα σου έφτασε. Θα την εξετάσουμε και ίσως σύντομα να την δεις εδώ!",
+    ingredients:"Υλικά", steps:"Εκτέλεση", cardBtn:"Δες τη Συνταγή →",
+    footer:"© 2025 Μαγειρικές Δημιουργίες · Φτιαγμένο με ❤️",
+    phName:"π.χ. Μαρία", phRecipeName:"π.χ. Τάρτα Λεμονιού",
+    phIdea:"Υλικά, τρόπος παρασκευής, ό,τι θέλεις να μοιραστείς…",
+    recipe:"Συνταγή", steps_label:"βήματα", ingredients_label:"υλικά"
+  },
+  en: {
+    badge:"✦ Favorite Flavors", hero1:"Culinary", hero2:"Creations",
+    heroSub:"Simple, quick recipes for every moment — from breakfast to snacks and desserts.",
+    ctaRecipes:"View Recipes →", ctaSuggest:"Suggest a Recipe",
+    scroll:"Scroll", collection:"✦ Collection", allRecipes:"All Recipes",
+    collab:"✦ Collaborate", suggestTitle:"Suggest your<br>own Recipe",
+    suggestSub:"Have a favorite recipe? Send us your idea and you might see it here soon!",
+    labelName:"Your name", labelEmail:"Contact email",
+    labelRecipeName:"Recipe title", labelIdea:"Description & Idea",
+    submitBtn:"Send Idea ✦", submitSending:"Sending…", submitError:"Error. Please try again.",
+    successTitle:"Thank you!", successMsg:"Your idea has arrived. We'll review it and maybe you'll see it here soon!",
+    ingredients:"Ingredients", steps:"Instructions", cardBtn:"View Recipe →",
+    footer:"© 2025 Culinary Creations · Made with ❤️",
+    phName:"e.g. Maria", phRecipeName:"e.g. Lemon Tart",
+    phIdea:"Ingredients, preparation method, whatever you'd like to share…",
+    recipe:"Recipe", steps_label:"steps", ingredients_label:"ingredients"
+  }
+};
+
+// Detect language — check browser language; default to Greek
+const browserLang = (navigator.language || navigator.userLanguage || 'el').toLowerCase();
+const lang = browserLang.startsWith('el') ? 'el' : 'en';
+const T = STRINGS[lang];
+
+// Apply static translations
+document.querySelectorAll('[data-i18n]').forEach(el => {
+  const key = el.getAttribute('data-i18n');
+  if (T[key] !== undefined) el.innerHTML = T[key];
+});
+document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+  const key = el.getAttribute('data-i18n-ph');
+  if (T[key] !== undefined) el.placeholder = T[key];
+});
+document.title = lang === 'en' ? 'Culinary Creations' : 'Μαγειρικές Δημιουργίες';
+document.documentElement.lang = lang;
+
+// ── RECIPE DATA ───────────────────────────────────────────────
+const RECIPES = [
+  {
+    id:1, badge_el:"Πρωινό", badge_en:"Breakfast",
+    title_el:"Αφράτα Pancakes Μπανάνας", title_en:"Fluffy Banana Pancakes",
+    ingredients_el:["2 ώριμες μπανάνες","2 αυγά","1 φλ. νιφάδες βρώμης","1 κούπα γάλα","1 κ.γ. μπέικιν πάουντερ","βούτυρο για το τηγάνι"],
+    ingredients_en:["2 ripe bananas","2 eggs","1 cup oat flakes","1 cup milk","1 tsp baking powder","butter for the pan"],
+    steps_el:["Τοποθετήστε όλα τα υλικά (εκτός βούτυρο) σε μπλέντερ και χτυπήστε μέχρι ομοιογενές μείγμα.","Ζεστάνετε ελάχιστο βούτυρο σε αντικολλητικό τηγάνι σε μέτρια φωτιά.","Ρίξτε μικρές δόσεις μείγματος και ψήστε 2-3 λεπτά μέχρι να εμφανιστούν φουσκάλες.","Γυρίστε και ψήστε ακόμη 1 λεπτό μέχρι να ροδίσουν."],
+    steps_en:["Blend all ingredients (except butter) until smooth.","Heat a little butter in a non-stick pan over medium heat.","Pour small amounts of batter and cook 2-3 minutes until bubbles appear.","Flip and cook 1 more minute until golden."]
+  },
+  {
+    id:2, badge_el:"Γρήγορο", badge_en:"Quick",
+    title_el:"Σπιτική Πίτσα Εξπρές σε Τορτίγια", title_en:"Express Tortilla Pizza",
+    ingredients_el:["1 μεγάλη τορτίγια","2 κ.σ. σάλτσα ντομάτας","1 φλ. τριμμένη μοτσαρέλα","5-6 φέτες ντομάτας","λίγη ρίγανη"],
+    ingredients_en:["1 large tortilla","2 tbsp tomato sauce","1 cup shredded mozzarella","5-6 tomato slices","a little oregano"],
+    steps_el:["Προθερμάνετε τον φούρνο στους 200°C.","Τοποθετήστε την τορτίγια σε ταψί με λαδόκολλα.","Απλώστε ομοιόμορφα τη σάλτσα ντομάτας.","Πασπαλίστε με μοτσαρέλα, φέτες ντομάτας και ρίγανη.","Ψήστε 8-10 λεπτά μέχρι να λιώσει το τυρί και να γίνει τραγανή η βάση."],
+    steps_en:["Preheat oven to 200°C (390°F).","Place the tortilla on a baking sheet with parchment.","Spread the tomato sauce evenly.","Top with mozzarella, tomato slices and oregano.","Bake 8-10 minutes until cheese melts and base is crispy."]
+  },
+  {
+    id:3, badge_el:"Ρόφημα", badge_en:"Drink",
+    title_el:"Κρεμώδες Smoothie Φράουλα & Μπανάνα", title_en:"Creamy Strawberry & Banana Smoothie",
+    ingredients_el:["1 φλ. φρέσκες φράουλες","1 ώριμη μπανάνα","1 ποτήρι γάλα","1 κ.σ. μέλι","3-4 παγάκια"],
+    ingredients_en:["1 cup fresh strawberries","1 ripe banana","1 glass of milk","1 tbsp honey","3-4 ice cubes"],
+    steps_el:["Πλύνετε τις φράουλες και αφαιρέστε τα κοτσάνια.","Κόψτε τη μπανάνα σε ροδέλες.","Τοποθετήστε όλα τα υλικά στο μπλέντερ.","Χτυπήστε σε υψηλή ταχύτητα 1-2 λεπτά μέχρι λείο μείγμα.","Σερβίρετε αμέσως σε ψηλό ποτήρι."],
+    steps_en:["Wash the strawberries and remove the stems.","Slice the banana into rounds.","Place all ingredients in the blender.","Blend on high for 1-2 minutes until completely smooth.","Serve immediately in a tall glass."]
+  },
+  {
+    id:4, badge_el:"Σνακ", badge_en:"Snack",
+    title_el:"Τραγανά Τυροπιτάκια Σφολιάτας", title_en:"Crispy Feta Puff Pastry Triangles",
+    ingredients_el:["1 φύλλο έτοιμης σφολιάτας","200γρ. φέτα θρυμματισμένη","1 αυγό","1 κ.σ. γιαούρτι","λίγο σουσάμι"],
+    ingredients_en:["1 sheet ready-made puff pastry","200g crumbled feta","1 egg","1 tbsp yogurt","a little sesame seeds"],
+    steps_el:["Ανακατέψτε φέτα, αυγό και γιαούρτι για ομοιόμορφη γέμιση.","Απλώστε τη σφολιάτα και κόψτε σε τετράγωνα.","Βάλτε μια κουταλιά γέμισης στο κέντρο κάθε τετραγώνου.","Κλείστε διαγώνια σε τρίγωνα και πιέστε τις άκρες.","Πασπαλίστε με σουσάμι και ψήστε 180°C για 20 λεπτά."],
+    steps_en:["Mix feta, egg and yogurt into a uniform filling.","Roll out the pastry and cut into squares.","Place a spoonful of filling in the center of each square.","Fold diagonally into triangles and press the edges.","Sprinkle with sesame seeds and bake at 180°C for 20 minutes."]
+  },
+  {
+    id:5, badge_el:"Σαλάτα", badge_en:"Salad",
+    title_el:"Δροσερή Σαλάτα Caprese", title_en:"Fresh Caprese Salad",
+    ingredients_el:["2 μεγάλες ώριμες ντομάτες","200γρ. φρέσκια μοτσαρέλα","φύλλα φρέσκου βασιλικού","2 κ.σ. ελαιόλαδο","1 κ.σ. κρέμα βαλσάμικου","αλάτι"],
+    ingredients_en:["2 large ripe tomatoes","200g fresh mozzarella","fresh basil leaves","2 tbsp olive oil","1 tbsp balsamic cream","salt"],
+    steps_el:["Κόψτε τις ντομάτες σε ροδέλες μέτριου πάχους.","Κόψτε τη μοτσαρέλα σε αντίστοιχες ροδέλες.","Σε πιατέλα, τοποθετήστε εναλλάξ ντομάτα και μοτσαρέλα.","Τοποθετήστε ανάμεσα φύλλα βασιλικού.","Περιχύστε με ελαιόλαδο, κρέμα βαλσάμικου και αλάτι."],
+    steps_en:["Slice the tomatoes into medium-thick rounds.","Slice the mozzarella into matching rounds.","On a platter, alternate tomato and mozzarella slices.","Place basil leaves in between.","Drizzle with olive oil, balsamic cream and add salt."]
+  },
+  {
+    id:6, badge_el:"Γλυκό", badge_en:"Dessert",
+    title_el:"Muffins Σοκολάτας σε 5 Λεπτά", title_en:"5-Minute Chocolate Muffins",
+    ingredients_el:["1 φλ. αλεύρι που φουσκώνει","1/2 φλ. ζάχαρη","3 κ.σ. κακάο","1/2 φλ. γάλα","1/4 φλ. σπορέλαιο","1/2 φλ. δάκρυα σοκολάτας"],
+    ingredients_en:["1 cup self-raising flour","1/2 cup sugar","3 tbsp cocoa powder","1/2 cup milk","1/4 cup vegetable oil","1/2 cup chocolate chips"],
+    steps_el:["Ανακατέψτε αλεύρι, ζάχαρη και κακάο.","Προσθέστε γάλα και σπορέλαιο, ανακατέψτε απαλά.","Ρίξτε τα δάκρυα σοκολάτας.","Μοιράστε σε θήκες muffins μέχρι τα 3/4.","Ψήστε στους 180°C για 15-18 λεπτά."],
+    steps_en:["Mix flour, sugar and cocoa powder.","Add milk and vegetable oil, stir gently.","Fold in the chocolate chips.","Divide into muffin cases, filling 3/4 full.","Bake at 180°C (355°F) for 15-18 minutes."]
+  },
+  {
+    id:7, badge_el:"Σνακ", badge_en:"Snack",
+    title_el:"Σπιτικά Nachos με Λιωμένο Τυρί", title_en:"Homemade Nachos with Melted Cheese",
+    ingredients_el:["1 σακούλα τσιπς τορτίγιας","1.5 φλ. τριμμένο τσένταρ","1 ντομάτα κομμένη","1 φρέσκο κρεμμυδάκι","2 κ.σ. γιαούρτι"],
+    ingredients_en:["1 bag tortilla chips","1.5 cups shredded cheddar","1 diced tomato","1 spring onion, chopped","2 tbsp yogurt"],
+    steps_el:["Απλώστε τα τσιπς σε πυρίμαχο σκεύος.","Πασπαλίστε ομοιόμορφα με τσένταρ.","Ψήστε στο γκριλ 3-4 λεπτά μέχρι να λιώσει το τυρί.","Σκορπίστε ντομάτα και φρέσκο κρεμμυδάκι.","Σερβίρετε αμέσως με γιαούρτι στο κέντρο."],
+    steps_en:["Spread chips in a baking dish.","Sprinkle cheddar evenly over the chips.","Grill for 3-4 minutes until cheese melts.","Scatter tomato and spring onion on top.","Serve immediately with yogurt in the center."]
+  },
+  {
+    id:8, badge_el:"Υγιεινό", badge_en:"Healthy",
+    title_el:"Υγιεινά Energy Balls με Κακάο", title_en:"Healthy Cocoa Energy Balls",
+    ingredients_el:["1 φλ. χουρμάδες (χωρίς κουκούτσι)","1/2 φλ. καρύδια ή αμύγδαλα","2 κ.σ. κακάο σε σκόνη","1 κ.σ. νερό"],
+    ingredients_en:["1 cup dates (pitted)","1/2 cup walnuts or almonds","2 tbsp cocoa powder","1 tbsp water"],
+    steps_el:["Χτυπήστε τους ξηρούς καρπούς στο multi μέχρι να θρυμματιστούν.","Προσθέστε χουρμάδες, κακάο και νερό.","Χτυπήστε ξανά μέχρι κολλώδης ζύμη.","Πλάστε μπαλάκια μεγέθους καρυδιού.","Ψυγείο για 30 λεπτά να σφίξουν."],
+    steps_en:["Pulse the nuts in a food processor until crumbled.","Add dates, cocoa and water.","Process again until a sticky dough forms.","Roll into walnut-sized balls.","Refrigerate for 30 minutes to firm up."]
+  },
+  {
+    id:9, badge_el:"Brunch", badge_en:"Brunch",
+    title_el:"Τοστ Gourmet με Αβοκάντο και Αυγό", title_en:"Gourmet Avocado & Egg Toast",
+    ingredients_el:["2 φέτες ψωμί τοστ","1 ώριμο αβοκάντο","2 αυγά","1 κ.σ. χυμό λεμονιού","αλάτι, πιπέρι"],
+    ingredients_en:["2 slices toast bread","1 ripe avocado","2 eggs","1 tbsp lemon juice","salt, pepper"],
+    steps_el:["Φρυγανίστε τις φέτες ψωμιού μέχρι τραγανές.","Λιώστε αβοκάντο με λεμόνι, αλάτι και πιπέρι.","Απλώστε το μείγμα αβοκάντο στο ψωμί.","Ετοιμάστε δύο αυγά μάτια ή ποσέ.","Τοποθετήστε ένα αυγό σε κάθε φέτα, προσθέστε πιπέρι."],
+    steps_en:["Toast the bread slices until crispy.","Mash the avocado with lemon juice, salt and pepper.","Spread the avocado mixture on the toast.","Prepare two fried or poached eggs.","Place one egg on each toast slice and add pepper."]
+  },
+  {
+    id:10, badge_el:"Γλυκό", badge_en:"Dessert",
+    title_el:"Παγωμένο Γιαούρτι με Μούρα και Μέλι", title_en:"Frozen Yogurt with Berries & Honey",
+    ingredients_el:["500γρ. στραγγιστό γιαούρτι","3 κ.σ. μέλι","1 φλ. ανάμεικτα μούρα"],
+    ingredients_en:["500g strained yogurt","3 tbsp honey","1 cup mixed berries (strawberries, blueberries, raspberries)"],
+    steps_el:["Ανακατέψτε γιαούρτι με μέλι μέχρι να ενσωματωθεί.","Στρώστε λαδόκολλα σε μικρό ταψάκι.","Απλώστε το μείγμα σε επίπεδη στρώση ~1εκ.","Σκορπίστε τα μούρα πιέζοντάς τα ελαφρώς.","Κατάψυξη 3-4 ώρες. Σπάστε σε κομμάτια και σερβίρετε."],
+    steps_en:["Mix yogurt with honey until fully combined.","Line a small baking sheet with parchment.","Spread the mixture in an even ~1cm layer.","Scatter berries and press them in slightly.","Freeze 3-4 hours. Break into pieces and serve."]
+  },
+  {
+    id:11, badge_el:"Βασικό", badge_en:"Staple",
+    title_el:"Σπιτικά Κρουτόν για Σαλάτες", title_en:"Homemade Salad Croutons",
+    ingredients_el:["4 φέτες μπαγιάτικο ψωμί","3 κ.σ. ελαιόλαδο","1 κ.γ. σκόνη σκόρδου","1 κ.γ. αποξηραμένο θυμάρι","αλάτι"],
+    ingredients_en:["4 slices stale bread","3 tbsp olive oil","1 tsp garlic powder","1 tsp dried thyme","salt"],
+    steps_el:["Προθερμάνετε φούρνο στους 180°C.","Κόψτε το ψωμί σε μικρούς κύβους.","Ανακατέψτε ελαιόλαδο, σκόνη σκόρδου, θυμάρι και αλάτι.","Καλύψτε τους κύβους ψωμιού με το μείγμα.","Ψήστε 10-12 λεπτά μέχρι χρυσά και τραγανά."],
+    steps_en:["Preheat oven to 180°C (355°F).","Cut bread into small cubes.","Mix olive oil, garlic powder, thyme and salt.","Toss bread cubes to coat evenly.","Bake 10-12 minutes until golden and crispy."]
+  },
+  {
+    id:12, badge_el:"Κλασικό", badge_en:"Classic",
+    title_el:"Κλασική Γαλλική Ομελέτα", title_en:"Classic French Omelette",
+    ingredients_el:["3 αυγά","1 κ.σ. βούτυρο","2 κ.σ. ψιλοκομμένο σχοινόπρασο (προαιρετικά)","αλάτι, πιπέρι"],
+    ingredients_en:["3 eggs","1 tbsp butter","2 tbsp chopped chives (optional)","salt, pepper"],
+    steps_el:["Χτυπήστε τα αυγά με αλάτι και πιπέρι μέχρι να αφρίσουν.","Λιώστε βούτυρο σε αντικολλητικό τηγάνι σε χαμηλή φωτιά.","Ρίξτε τα αυγά και ανακινήστε συνεχώς με σπάτουλα σιλικόνης.","Μόλις αρχίσει να σφίγγει αλλά η κορυφή παραμένει υγρή, σταματήστε.","Διπλώστε σε ρολό, μεταφέρετε στο πιάτο και πασπαλίστε με σχοινόπρασο."],
+    steps_en:["Beat eggs with salt and pepper until slightly frothy.","Melt butter in a non-stick pan over low heat.","Pour in eggs and stir constantly with a silicone spatula.","Once it starts to set but the top stays slightly wet, stop stirring.","Roll and transfer to a plate. Sprinkle with chives."]
+  },
+  {
+    id:13, badge_el:"Γρήγορο", badge_en:"Quick",
+    title_el:"Μίνι Σάντουιτς με Σαλάτα Τόνου", title_en:"Mini Tuna Salad Sandwiches",
+    ingredients_el:["1 κονσέρβα τόνου σε νερό (στραγγισμένη)","2 κ.σ. μαγιονέζα","1 κ.σ. ψιλοκομμένο σέλερι","4 ψωμάκια για μίνι μπέργκερ"],
+    ingredients_en:["1 can tuna in water (drained)","2 tbsp mayonnaise","1 tbsp chopped celery","4 mini burger buns"],
+    steps_el:["Στραγγίστε καλά τον τόνο.","Ανακατέψτε τόνο, μαγιονέζα και σέλερι.","Κόψτε τα ψωμάκια στα δύο.","Γεμίστε γενναιόδωρα με τη σαλάτα τόνου.","Σερβίρετε αμέσως ή τυλίξτε για αργότερα."],
+    steps_en:["Drain the tuna well.","Mix tuna, mayonnaise and celery.","Halve the buns.","Fill generously with the tuna salad.","Serve immediately or wrap for later."]
+  }
+];
+
+// ── RENDER CARDS ─────────────────────────────────────────────
+const grid = document.getElementById('recipesGrid');
+
+RECIPES.forEach((r, i) => {
+  const title = lang === 'en' ? r.title_en : r.title_el;
+  const badge = lang === 'en' ? r.badge_en : r.badge_el;
+  const ingredients = lang === 'en' ? r.ingredients_en : r.ingredients_el;
+  const steps = lang === 'en' ? r.steps_en : r.steps_el;
+  const preview = ingredients.slice(0,3).join(' · ') + (ingredients.length > 3 ? ' · …' : '');
+
+  const card = document.createElement('div');
+  card.className = 'recipe-card';
+  card.innerHTML = `
+    <div class="card-banner">
+      <div class="card-badge">${badge}</div>
+      <div class="card-big-title">${title}</div>
+      <div class="card-num">${String(r.id).padStart(2,'0')}</div>
+    </div>
+    <div class="card-body">
+      <div>
+        <div class="card-meta">
+          <span class="meta-tag">🥄 ${steps.length} ${T.steps_label}</span>
+          <span class="meta-tag">🥬 ${ingredients.length} ${T.ingredients_label}</span>
+        </div>
+        <div class="card-preview">${preview}</div>
+      </div>
+      <button class="card-btn" onclick="openModal(${r.id})">${T.cardBtn}</button>
+    </div>
+  `;
+  grid.appendChild(card);
+});
+
+// ── MODAL ─────────────────────────────────────────────────────
+function openModal(id) {
+  const r = RECIPES.find(x => x.id === id);
+  if (!r) return;
+  const title = lang === 'en' ? r.title_en : r.title_el;
+  const badge = lang === 'en' ? r.badge_en : r.badge_el;
+  const ingredients = lang === 'en' ? r.ingredients_en : r.ingredients_el;
+  const steps = lang === 'en' ? r.steps_en : r.steps_el;
+
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalBadge').textContent = badge;
+  document.getElementById('modalIngredients').innerHTML = ingredients.map(i => `<li>${i}</li>`).join('');
+  document.getElementById('modalSteps').innerHTML = steps.map((s, i) => `
+    <div class="step-item">
+      <div class="step-num">${i+1}</div>
+      <div class="step-text">${s}</div>
+    </div>`).join('');
+
+  document.getElementById('modalOverlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('modalOverlay').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
+document.getElementById('modalClose').addEventListener('click', closeModal);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// ── FORM ──────────────────────────────────────────────────────
+document.getElementById('suggestForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+  const txt = document.getElementById('submitText');
+  btn.disabled = true;
+  txt.textContent = T.submitSending;
+
+  try {
+    const res = await fetch('https://formspree.io/f/xlgkapyv', {
+      method: 'POST',
+      body: new FormData(this),
+      headers: { 'Accept': 'application/json' }
+    });
+    if (res.ok) {
+      this.style.display = 'none';
+      const s = document.getElementById('formSuccess');
+      s.querySelector('[data-i18n="successTitle"]').textContent = T.successTitle;
+      s.querySelector('[data-i18n="successMsg"]').textContent = T.successMsg;
+      s.classList.add('show');
+    } else {
+      txt.textContent = T.submitError;
+      btn.disabled = false;
+    }
+  } catch {
+    txt.textContent = T.submitError;
+    btn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
